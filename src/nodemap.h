@@ -16,7 +16,7 @@ typedef struct {
 
 
 //Læser fra fil og danner grid ud fra denne fil plus eventuelle variable informationer som størrelsen på cellerne
-Cell* readFile(FILE *textfile);
+Cell** readFile(FILE *textfile, int* cellSize);
 
 //udregner retningen af skibet baseret på nuværende posistion og næste position, givern ok mening at lave en enum type med retninger som retur
 int calculateDirection(int currentX, int currentY, int nextX, int nextY);

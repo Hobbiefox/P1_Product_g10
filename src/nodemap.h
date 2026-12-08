@@ -28,6 +28,7 @@ double turnPenalty(int oldDirection, int newDirection);
 double weatherCost(Cell *grid);
 
 //Samlet evaluering af omkostning som kan bruges af Dijkstra indrager de andre cost funktioner
+//Mulighvis en fordel at tilføje flere hjælpefunktioner så den ikke bliver alt for stor
 double evaluateRouteCost(double time,double cost, double environmnet);
 
 //vores pathfinding alogirthme

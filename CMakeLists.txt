@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
-project(Handin4 C)
+project(P1G10solution C)
 set(CMAKE_C_STANDARD 11)
 
 # Include dependencies

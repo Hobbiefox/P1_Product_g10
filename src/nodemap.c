@@ -12,10 +12,10 @@ Cell** readFile(FILE *textfile, int* cellSize) {
 
     int rows=0; //til at tælle rækker
     int maxCols=0; //heltal over række med flest kolonner så det er muligt også at lave grids der ikke er kvadratiske
-    char line[100]; //til at finde antal linjer i tekstfilen
+    char line[1000]; //til at finde antal linjer i tekstfilen
 
-    fgets(line, 100, textfile); //fjerner resten af førsste linje med cell size altså bare \0
-    while (fgets(line, 100, textfile)!=NULL) {
+    fgets(line, 1000, textfile); //fjerner resten af førsste linje med cell size altså bare \0
+    while (fgets(line, 1000, textfile)!=NULL) {
         rows+=1; //tilføjer 1 til række tælleren for hver linje der eksistere i filen efter cellsize
 
         int cols=0; //til at tælle antal kolonner i en række
@@ -48,11 +48,11 @@ Cell** readFile(FILE *textfile, int* cellSize) {
             //sætter værdierne fra de andre elementer af cellen til standart som kan ændres sneere i andre funktioner
             grid[i][j].shipHere=0;
             grid[i][j].direction=0;
-            grid[i][j].cost=1;
+            grid[i][j].cost*=1;
 
             //midlertidige print funktioner for at kunne se effekten
             printf("%d ",grid[i][j].terrain);
-            printf("%.1lf ",grid[i][j].cost);
+
         }
         printf("\n");
     }

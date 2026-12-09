@@ -13,6 +13,7 @@
 typedef struct {
     int terrain; //0=vand 1=jord/sten/hvad ellers der ikke kan sejles
     double cost; //samlede pris for at nå denne celle
+    double storm; //Værdi af storm
     int direction; //retning skib have ved ankomst af celle
 } Cell;
 
@@ -27,7 +28,10 @@ int calculateDirection(int currentX, int currentY, int nextX, int nextY);
 double turnPenalty(int oldDirection, int newDirection);
 
 //beregner den omkostning vejeret har f.eks. storm,vindretning,vindstyrke,vandstrømme
-double weatherCost(Cell *grid);
+double weatherCost(Cell *cell);
+
+//generere en storm på en celle
+void genStorms(Cell **grid, int rows, int cols);
 
 //Samlet evaluering af omkostning som kan bruges af Dijkstra indrager de andre cost funktioner
 //Mulighvis en fordel at tilføje flere hjælpefunktioner så den ikke bliver alt for stor

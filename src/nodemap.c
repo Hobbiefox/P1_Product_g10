@@ -51,6 +51,7 @@ Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
             //sætter værdierne fra de andre elementer af cellen til standart som kan ændres sneere i andre funktioner
             grid[i][j].direction=0;
             grid[i][j].cost=1;
+            grid[i][j].storm=0;
 
             //midlertidige print funktioner for at kunne se effekten
            // printf("%d ",grid[i][j].terrain);
@@ -60,6 +61,10 @@ Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
     }
     return grid;
     }
+
+void genstorms(Cell **grid, int rows, int cols) {
+    
+}
 
 
 

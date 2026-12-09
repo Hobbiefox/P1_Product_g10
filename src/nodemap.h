@@ -6,6 +6,9 @@
 #define HANDIN4_NODEMAP_H
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <time.h>
 
 typedef struct {
     int terrain; //0=vand 1=jord/sten/hvad ellers der ikke kan sejles

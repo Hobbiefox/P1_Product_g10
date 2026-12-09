@@ -7,7 +7,7 @@
 
 int main()
 {
-    FILE *textfile=fopen("input.txt","r");
+    FILE *textfile=fopen("Indian Ocean Grid.txt","r");
     if(textfile==NULL) {
         printf("Error opening file");
         exit(EXIT_FAILURE);

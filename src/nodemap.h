@@ -12,14 +12,13 @@
 
 typedef struct {
     int terrain; //0=vand 1=jord/sten/hvad ellers der ikke kan sejles
-    int shipHere;//0=skib ikke i cellen 1=skib er i cellen
     double cost; //samlede pris for at nå denne celle
     int direction; //retning skib have ved ankomst af celle
 } Cell;
 
 
 //Læser fra fil og danner grid ud fra denne fil plus eventuelle variable informationer som størrelsen på cellerne
-Cell** readFile(FILE *textfile, int* cellSize);
+Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols);
 
 //udregner retningen af skibet baseret på nuværende posistion og næste position, givern ok mening at lave en enum type med retninger som retur
 int calculateDirection(int currentX, int currentY, int nextX, int nextY);
@@ -38,7 +37,7 @@ double evaluateRouteCost(double time,double cost, double environmnet);
 void Dijkstra(Cell *grid,int startX, int startY, int endX, int endY);
 
 //finder gyldige nabo posistioner som hjælpe funktion til dijkstra
-void getNeighbours(Cell *grid, int x, int y);
+int** getNeighbours(Cell **grid, int row, int col, int rows, int cols, int *count);
 
 //genskaber den rute dijkstra har dannet som kan bruges til drawPath functionen
 void reconstructPath(Cell *grid, int endX, int endY);

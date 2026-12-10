@@ -95,8 +95,32 @@ int** getNeighbours(Cell **grid, int row, int col, int rows, int cols, int *coun
 
 }
 
-Direction calculateDirection(int currentX, int currentY, int nextX, int nextY) {
-    
+Direction calculateDirection(int currentRow, int currentCol, int nextRow, int nextCol) {
+    //laver et if statement til hver retning og retunere den hvis sand.
+    if(nextRow < currentRow && nextCol == currentCol)
+        return North;
 
+    if(nextRow < currentRow && nextCol > currentCol)
+        return Northeast;
+
+    if(nextRow == currentRow && nextCol > currentCol)
+        return East;
+
+    if(nextRow > currentRow && nextCol > currentCol)
+        return Southeast;
+
+    if(nextRow > currentRow && nextCol == currentCol)
+        return South;
+
+    if(nextRow > currentRow && nextCol < currentCol)
+        return Southwest;
+
+    if(nextRow == currentRow && nextCol < currentCol)
+        return West;
+
+    if(nextRow < currentRow && nextCol < currentCol)
+        return Northwest;
+
+    return North; //skal have en uden for if statement men burde aldrig bruges
 
 }

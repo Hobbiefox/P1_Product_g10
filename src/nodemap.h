@@ -10,19 +10,25 @@
 #include <math.h>
 #include <time.h>
 
+typedef enum {
+    North=0, Northeast=45, East=90, Southeast=135, South=180, Southwest=225, West=270, Northwest=315
+} Direction;
+
 typedef struct {
     int terrain; //0=vand 1=jord/sten/hvad ellers der ikke kan sejles
     double cost; //samlede pris for at nå denne celle
     double storm; //Værdi af storm
-    int direction; //retning skib have ved ankomst af celle
+    Direction shipDirection; //retning skib have ved ankomst af celle
 } Cell;
+
+
 
 
 //Læser fra fil og danner grid ud fra denne fil plus eventuelle variable informationer som størrelsen på cellerne
 Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols);
 
 //udregner retningen af skibet baseret på nuværende posistion og næste position, givern ok mening at lave en enum type med retninger som retur
-int calculateDirection(int currentX, int currentY, int nextX, int nextY);
+Direction calculateDirection(int currentRow, int currentCol, int nextRow, int nextCol);
 
 //beregner ekstra omkostning ved at ændre retning
 double turnPenalty(int oldDirection, int newDirection);
@@ -38,13 +44,13 @@ void genStorms(Cell **grid, int rows, int cols);
 double evaluateRouteCost(double time,double cost, double environmnet);
 
 //vores pathfinding alogirthme
-void Dijkstra(Cell *grid,int startX, int startY, int endX, int endY);
+void Dijkstra(Cell *grid,int startRow, int startCol, int endRow, int endCol);
 
 //finder gyldige nabo posistioner som hjælpe funktion til dijkstra
 int** getNeighbours(Cell **grid, int row, int col, int rows, int cols, int *count);
 
 //genskaber den rute dijkstra har dannet som kan bruges til drawPath functionen
-void reconstructPath(Cell *grid, int endX, int endY);
+void reconstructPath(Cell *grid, int endRow, int endCol);
 
 //tegner den fundne rute i konsollen
 void drawPath(Cell *grid);

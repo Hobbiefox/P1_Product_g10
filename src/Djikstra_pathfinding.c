@@ -94,3 +94,9 @@ int** getNeighbours(Cell **grid, int row, int col, int rows, int cols, int *coun
     return neighbours;
 
 }
+
+Direction calculateDirection(int currentX, int currentY, int nextX, int nextY) {
+    
+
+
+}

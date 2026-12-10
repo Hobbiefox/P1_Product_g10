@@ -4,9 +4,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "nodemap.h"
+#include "expected_cost.h"
 
 int main()
 {
+    //dette er en test af expected cost funktionen fra main filen.
+    int test_expected_cost = 0;
+
+    if (test_expected_cost==1) {
+        expected_cost_test();
+        return 0;
+    }
+
     srand(time(NULL));
     int cols;
     int rows;
@@ -47,3 +56,4 @@ int main()
 
     return 0;
 }
+

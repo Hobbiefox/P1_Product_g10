@@ -49,9 +49,9 @@ Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
             //ligger værdien fra textfilen ind under terrain af cellen
             fscanf(textfile, "%d", &grid[i][j].terrain);
             //sætter værdierne fra de andre elementer af cellen til standart som kan ændres sneere i andre funktioner
-            grid[i][j].direction=0;
-            grid[i][j].cost=1;
-            grid[i][j].storm=0;
+            grid[i][j].shipDirection = North;
+            grid[i][j].cost = 1;
+            grid[i][j].storm = 0;
 
             //midlertidige print funktioner for at kunne se effekten
            // printf("%d ",grid[i][j].terrain);
@@ -63,12 +63,35 @@ Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
     }
 
 //genererer tilfældige storme i griddet, som også påvirker nabocellerne svagere
-void genstorms(Cell **grid, int rows, int cols) {
-    for (int i = 0; i<*rows; i++) {
-        for (int j = 0; j < cols; j++) {
-            if grid[i][j].
+void genStorms(Cell **grid, int rows, int cols) {
+    for (int storm = 0; storm < 4; storm++) {
+        int randrow, randcols;
 
+        do {
+            randrow = rand() % rows;
+            randcols = rand() % cols;
+        }   while (grid[randrow][randcols].terrain != 0);
+
+        double strength = rand() % 10 + 1;
+        grid[randrow][randcols].storm += strength;
+        // spreder en svagere storm til de 8 nabofelter
+        for (int rowOffset = -1; rowOffset <= 1; rowOffset++) {
+            for (int colsOffset = -1; colsOffset <= 1; colsOffset++) {
+                // springer selve stormfeltet over (har allerede fuld styrke)
+                if (rowOffset == 0 && colsOffset == 0) continue;
+
+                // naboens position = stormens position + forskydning
+                int neighbourRow = randrow + rowOffset;
+                int neighbourCol = randcols + colsOffset;
+
+                // springer felter uden for kortet over
+                if (neighbourRow < 0 || neighbourRow >= rows ||
+                    neighbourCol < 0 || neighbourCol >= cols) continue;
+
+                grid[neighbourRow][neighbourCol].storm += strength / 2;
+            }
         }
+
     }
 }
 

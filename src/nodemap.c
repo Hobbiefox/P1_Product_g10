@@ -62,8 +62,14 @@ Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
     return grid;
     }
 
+//genererer tilfældige storme i griddet, som også påvirker nabocellerne svagere
 void genstorms(Cell **grid, int rows, int cols) {
-    
+    for (int i = 0; i<*rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            if grid[i][j].
+
+        }
+    }
 }
 
 

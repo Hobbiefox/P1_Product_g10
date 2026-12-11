@@ -52,12 +52,8 @@ Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
             grid[i][j].shipDirection = North;
             grid[i][j].cost = 1;
             grid[i][j].storm = 0;
-
-            //midlertidige print funktioner for at kunne se effekten
-           // printf("%d ",grid[i][j].terrain);
-
         }
-       //printf("\n");
+
     }
     return grid;
     }

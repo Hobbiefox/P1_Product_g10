@@ -8,6 +8,7 @@ target_include_directories(nodemap PUBLIC .)
 add_executable(main main.c
         Djikstra_pathfinding.c)
 
-target_link_libraries(main nodemap expected_cost)
+target_link_libraries(main nodemap expected_cost m)
+
 
 

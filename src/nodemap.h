@@ -55,5 +55,6 @@ void reconstructPath(Cell *grid, int endRow, int endCol);
 //tegner den fundne rute i konsollen
 void drawPath(Cell *grid);
 
+void updateGrid(Cell **grid, int rows, int cols);
 
 #endif //HANDIN4_NODEMAP_H

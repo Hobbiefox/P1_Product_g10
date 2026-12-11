@@ -92,5 +92,5 @@ void genStorms(Cell **grid, int rows, int cols) {
 }
 
 
-
+void updateGrid(Cell **grid, int rows, int cols) {}
 

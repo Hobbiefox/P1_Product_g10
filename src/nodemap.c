@@ -58,9 +58,9 @@ Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
     return grid;
     }
 
-//genererer tilfældige storme i griddet, som også påvirker nabocellerne svagere
+//genererer tilfældige storme i griddet, som også påvirker nabocellerne svagere (skal også bevæge sig rundt pr "time stamp"
 void genStorms(Cell **grid, int rows, int cols) {
-    for (int storm = 0; storm < 4; storm++) {
+    for (int storm = 0; storm < 10; storm++) {
         int randrow, randcols;
 
         do {
@@ -71,8 +71,8 @@ void genStorms(Cell **grid, int rows, int cols) {
         double strength = rand() % 10 + 1;
         grid[randrow][randcols].storm += strength;
         // spreder en svagere storm til de 8 nabofelter
-        for (int rowOffset = -1; rowOffset <= 1; rowOffset++) {
-            for (int colsOffset = -1; colsOffset <= 1; colsOffset++) {
+        for (int rowOffset = -2; rowOffset <= 2; rowOffset++) {
+            for (int colsOffset = -2; colsOffset <= 2; colsOffset++) {
                 // springer selve stormfeltet over (har allerede fuld styrke)
                 if (rowOffset == 0 && colsOffset == 0) continue;
 

@@ -58,7 +58,7 @@ Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
     return grid;
     }
 
-//genererer tilfældige storme i griddet, som også påvirker nabocellerne svagere
+//genererer tilfældige storme i griddet, som også påvirker nabocellerne svagere (skal også bevæge sig rundt pr "time stamp"
 void genStorms(Cell **grid, int rows, int cols) {
     for (int storm = 0; storm < 10; storm++) {
         int randrow, randcols;

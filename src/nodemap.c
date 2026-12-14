@@ -3,7 +3,7 @@
 //
 
 #include "nodemap.h"
-
+#include "expected_cost.h"
 
 
 Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
@@ -94,5 +94,21 @@ void genStorms(Cell **grid, int rows, int cols) {
 }
 
 
-
-
+void updateGrid(Cell **grid, int rows, int cols, double velocityInKmPerHour, double cellDistanceInKm, Direction direction){
+    //køre igennem hele griddet
+    for (int row = 0; row < rows; row++)
+    {
+        for (int col = 0; col < cols; col++)
+        {
+            //kigger kun på vand
+            if (grid[row][col].terrain == 0)
+            { //bruger expected_cost functionen til at ændre værdien i cellen
+                grid[row][col].cost = expected_cost(
+                    velocityInKmPerHour,
+                    cellDistanceInKm,
+                    direction
+                );
+            }
+        }
+    }
+}

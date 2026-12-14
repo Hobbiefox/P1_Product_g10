@@ -6,7 +6,7 @@
 
 TEST_CASE(test_name_here,
     /* Arrange */
-g    /* Act */
+    /* Act */
     /* Assert */
 )
 

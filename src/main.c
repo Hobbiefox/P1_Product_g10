@@ -15,7 +15,7 @@ int main()
         expected_cost_test();
         return 0;
     }
-    
+
     srand(time(NULL));
     int cols;
     int rows;

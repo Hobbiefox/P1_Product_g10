@@ -3,8 +3,16 @@
 //
 #include "mtest.h"
 #include "nodemap.h"
+#include "cost.h"
+#include "Dijkstra_pathfinding.h"
 
 TEST_CASE(test_name_here,
+    /* Arrange */
+    /* Act */
+    /* Assert */
+)
+
+TEST_CASE(getNeighbours,
     /* Arrange */
     /* Act */
     /* Assert */

@@ -12,6 +12,7 @@ int main()
     //dette er en test af expected cost funktionen fra main filen.
     int test_expected_cost = 0;
 
+
     if (test_expected_cost==1) {
         expected_cost_test();
         return 0;

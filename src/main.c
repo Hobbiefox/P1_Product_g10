@@ -9,7 +9,41 @@
 
 int main()
 {
+    // Åbner tekstfilen med griddet
+    FILE *textfile = fopen("input.txt", "r");
 
+    if (textfile == NULL)
+    {
+        printf("Kunne ikke åbne filen\n");
+        return 1;
+    }
+
+    // Indlæser griddet
+    int cellSize, rows, cols;
+    Cell **grid = readFile(textfile, &cellSize, &rows, &cols);
+
+    fclose(textfile);
+    int routeLength=0;
+    // Finder den billigste rute fra (0,0) til (5,5)
+    int **routeCords =Dijkstra(grid, rows, cols, 1, 1, 5, 5, &routeLength);
+
+    if (routeCords != NULL)
+    {
+        drawPath(grid, routeCords, cols, rows, routeLength);
+    }
+    else
+    {
+        printf("Ingen rute fundet.\n");
+    }
+
+    // Frigiver hukommelsen
+    for (int i = 0; i < rows; i++)
+    {
+        free(grid[i]);
+    }
+    free(grid);
+
+    /*
     //dette er en test af expected cost funktionen fra main filen.
     int test_expected_cost = 0;
 
@@ -64,7 +98,7 @@ int main()
 
 
     fclose(textfile);
-
+*/
     return 0;
 }
 

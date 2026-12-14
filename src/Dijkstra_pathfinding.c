@@ -1,9 +1,9 @@
 #include "nodemap.h"
 #include "Dijkstra_pathfinding.h"
 
-void Dijkstra(Cell **grid, int rows, int cols, int startrow, int startcol, int endrow, int endcol) {
+int** Dijkstra(Cell **grid, int rows, int cols, int startrow, int startcol, int endrow, int endcol, int *routeLength) {
     //gemmer den billigste samlede omkosting fra start til celle
-    double distance[rows][cols];
+    double totalCost[rows][cols];
     //gemmer om cellen er blevet undersøgt
     int explored[rows][cols];
     //gemmer koordinaterne fra den tidligere celle
@@ -16,7 +16,7 @@ void Dijkstra(Cell **grid, int rows, int cols, int startrow, int startcol, int e
         for (int col = 0; col < cols; col++)
         {
             //kunne nok godt have lagt dette ind under cell structen
-            distance[row][col] = -1;
+            totalCost[row][col] = -1;
             explored[row][col] = 0;
             previousRow[row][col] = -1;
             previousCol[row][col] = -1;
@@ -24,7 +24,7 @@ void Dijkstra(Cell **grid, int rows, int cols, int startrow, int startcol, int e
     }
 
     // første cellle har en cost  på 0
-    distance[startrow][startcol] = 0;
+    totalCost[startrow][startcol] = 0;
 
     for (int step = 0; step < rows * cols; step++)
     {
@@ -38,16 +38,19 @@ void Dijkstra(Cell **grid, int rows, int cols, int startrow, int startcol, int e
             for (int col = 0; col < cols; col++)
             {
                 if (explored[row][col] == 0 &&
-                    smaller_than_m1inf(distance[row][col], shortest))
+                    smaller_than_m1inf(totalCost[row][col], shortest))
                 {
-                    shortest = distance[row][col];
+                    shortest = totalCost[row][col];
                     closestRow = row;
                     closestCol = col;
                 }
             }
         }
 
-
+        // hvis der ikke er flere celler
+        if (closestRow == -1) {
+            break;
+        }
 
         // Marker cellen som undersøgt
         explored[closestRow][closestCol] = 1;
@@ -60,8 +63,82 @@ void Dijkstra(Cell **grid, int rows, int cols, int startrow, int startcol, int e
         int count = 0;
         int **neighbours = getNeighbours(grid,closestRow,closestCol,rows,cols,&count);
 
+        //går navoer igennem
+        for (int i = 0; i < count; i++)
+        {
+            int nextRow = neighbours[i][0];
+            int nextCol = neighbours[i][1];
+
+            // Spring allerede undersøgte celler over
+            if (explored[nextRow][nextCol] == 1) {
+                continue;
+            }
+
+            // finder omkostningen ved at gå til naboen
+            double newCost = totalCost[closestRow][closestCol]
+                             + grid[nextRow][nextCol].cost;
+
+            // Opdater hvis vi har fundet en billigere rute
+            if (smaller_than_m1inf(newCost, totalCost[nextRow][nextCol]))
+            {
+                totalCost[nextRow][nextCol] = newCost;
+                previousRow[nextRow][nextCol] = closestRow;
+                previousCol[nextRow][nextCol] = closestCol;
+            }
+        }
 
     }
+
+    // Hvis ingen rute blev fundet
+    if (totalCost[endrow][endcol] == -1)
+    {
+        *routeLength = 0;
+        return NULL;
+    }
+
+    // Tæl antallet af celler i ruten
+    *routeLength = 0;
+
+    int row = endrow;
+    int col = endcol;
+
+    while (row != -1 && col != -1)
+    {
+        (*routeLength)++;
+
+        int oldRow = row;
+        int oldCol = col;
+
+        row = previousRow[oldRow][oldCol];
+        col = previousCol[oldRow][oldCol];
+    }
+
+    // Alloker plads til rutens koordinater
+    int **routeCords = malloc(*routeLength * sizeof(int *));
+
+    for (int i = 0; i < *routeLength; i++)
+    {
+        routeCords[i] = malloc(2 * sizeof(int));
+    }
+
+    // Gem koordinaterne fra start til slut
+    row = endrow;
+    col = endcol;
+
+    for (int i = *routeLength - 1; i >= 0; i--)
+    {
+        routeCords[i][0] = row;
+        routeCords[i][1] = col;
+
+        int oldRow = row;
+        int oldCol = col;
+
+        row = previousRow[oldRow][oldCol];
+        col = previousCol[oldRow][oldCol];
+    }
+
+    // Returner ruten
+    return routeCords;
 }
 
 int smaller_than_m1inf (double a, double b) //equivalent to the "smaller than" operator, except that -1 is treated as infinity.

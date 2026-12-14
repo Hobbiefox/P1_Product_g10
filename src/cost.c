@@ -70,11 +70,19 @@ double CalculateTravelTime(double velocityInKmPerHour, double distanceInKm) {
 
 }
 
-double CalculateCo2EquivalentEmissions(double TravelTimeSeconds, double DistanceInKm) {
+double CalculateCo2EquivalentEmissions(double TravelTimeSeconds, double velocityInKmPerH) {
 
-    //Formlen til Co2 udledning, er
+    //først finder man fuel consumption gennem formlen: P_2 = P_1 * (v_2/v_1)^3
+    // her benyttes en reference fra madrid maersk
 
-    
+    double fuel_consumption_per_day = 125.3 * pow(velocityInKmPerH/28.89, 3);
 
-    return 0;
+    //laves om til fuel consumption per minute
+    double fuel_consumption_per_second = fuel_consumption_per_day * (60*60*24);
+
+    // Omregnes til fuel emission per sec
+    double fuel_emission_per_sec = fuel_consumption_per_second * 3.115;
+
+    return fuel_emission_per_sec * TravelTimeSeconds;
 }
+

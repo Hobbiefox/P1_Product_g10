@@ -21,6 +21,14 @@ typedef struct {
     Direction shipDirection; //retning skib have ved ankomst af celle
 } Cell;
 
+#define NUM_STORMS 10
+typedef struct {
+    int row; // Stormens centrum
+    int col;
+    double strength;
+    int moveRow; // Hvor meget stormen flytter sig pr timestamp
+    int moveCol;
+}Storm;
 
 
 
@@ -36,11 +44,11 @@ double turnPenalty(int oldDirection, int newDirection);
 //beregner den omkostning vejeret har f.eks. storm,vindretning,vindstyrke,vandstrømme
 double weatherCost(Cell *cell);
 
-//generere en storm på en celle
-void genStorms(Cell **grid, int rows, int cols);
+void createStorms(Storm storms[], Cell **grid, int rows, int cols);
 
-//Funktion der updatere stormene
-void updStorms(Cell **grid, double deltaPos);
+void drawStorms(Storm storms[], Cell **grid, int rows, int cols);
+
+void moveStorms(Storm storms[], Cell **grid, int rows, int cols);
 
 //Samlet evaluering af omkostning som kan bruges af Dijkstra indrager de andre cost funktioner
 //Mulighvis en fordel at tilføje flere hjælpefunktioner så den ikke bliver alt for stor
@@ -56,7 +64,7 @@ int** getNeighbours(Cell **grid, int row, int col, int rows, int cols, int *coun
 void reconstructPath(Cell *grid, int endRow, int endCol);
 
 //tegner den fundne rute i konsollen
-void drawPath(Cell *grid);
+void drawPath(Cell **grid, int **routeCords, int cols, int rows);
 
 void updateGrid(Cell **grid, int rows, int cols, double velocityInKmPerHour, double cellDistanceInKm, Direction direction);
 

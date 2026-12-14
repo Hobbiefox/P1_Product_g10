@@ -7,7 +7,7 @@
 
 void expected_cost_test();
 
-double expected_cost(double velocity, double cell_distance, Direction dir);
+double cost(double velocity, double cell_distance, Direction dir);
 
 double CalculateDistanceInKm(double cellDistanceInKm, Direction direction);
 

@@ -3,7 +3,7 @@
 //
 
 #include "nodemap.h"
-#include "expected_cost.h"
+#include "cost.h"
 
 
 Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
@@ -103,7 +103,7 @@ void updateGrid(Cell **grid, int rows, int cols, double velocityInKmPerHour, dou
             //kigger kun på vand
             if (grid[row][col].terrain == 0)
             { //bruger expected_cost functionen til at ændre værdien i cellen
-                grid[row][col].cost = expected_cost(
+                grid[row][col].cost = cost(
                     velocityInKmPerHour,
                     cellDistanceInKm,
                     direction

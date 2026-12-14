@@ -1,5 +1,4 @@
-add_library(nodemap nodemap.c
-        nodemap.h)
+add_library(nodemap nodemap.c nodemap.h)
 
 add_library(expected_cost expected_cost.c expected_cost.h)
 

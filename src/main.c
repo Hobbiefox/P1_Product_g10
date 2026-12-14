@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include "nodemap.h"
 #include "expected_cost.h"
+#include "Dijkstra_pathfinding.h"
 
 int main()
 {

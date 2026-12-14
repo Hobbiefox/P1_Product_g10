@@ -39,6 +39,9 @@ double weatherCost(Cell *cell);
 //generere en storm på en celle
 void genStorms(Cell **grid, int rows, int cols);
 
+//Funktion der updatere stormene
+void updStorms(Cell **grid, double deltaPos);
+
 //Samlet evaluering af omkostning som kan bruges af Dijkstra indrager de andre cost funktioner
 //Mulighvis en fordel at tilføje flere hjælpefunktioner så den ikke bliver alt for stor
 double evaluateRouteCost(double time,double cost, double environmnet);
@@ -55,5 +58,6 @@ void reconstructPath(Cell *grid, int endRow, int endCol);
 //tegner den fundne rute i konsollen
 void drawPath(Cell *grid);
 
+void updateGrid(Cell **grid, int rows, int cols, double velocityInKmPerHour, double cellDistanceInKm, Direction direction);
 
 #endif //HANDIN4_NODEMAP_H

@@ -58,38 +58,80 @@ Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
     return grid;
     }
 
-//genererer tilfældige storme i griddet, som også påvirker nabocellerne svagere (skal også bevæge sig rundt pr "time stamp"
-void genStorms(Cell **grid, int rows, int cols) {
-    for (int storm = 0; storm < 10; storm++) {
+//genererer tilfældige storme i griddet, som også påvirker nabocellerne svagere
+void createStorms(Storm storms[], Cell **grid, int rows, int cols) {
+    for (int i = 0; i < NUM_STORMS; i++) {
         int randrow, randcols;
 
+        // find en tilfældig vandcelle
         do {
             randrow = rand() % rows;
             randcols = rand() % cols;
-        }   while (grid[randrow][randcols].terrain != 0);
+        } while (grid[randrow][randcols].terrain != 0);
 
-        double strength = rand() % 10 + 1;
-        grid[randrow][randcols].storm += strength;
-        // spreder en svagere storm til de 8 nabofelter
-        for (int rowOffset = -2; rowOffset <= 2; rowOffset++) {
-            for (int colsOffset = -2; colsOffset <= 2; colsOffset++) {
-                // springer selve stormfeltet over (har allerede fuld styrke)
-                if (rowOffset == 0 && colsOffset == 0) continue;
+        // gem position og styrke i stormen
+        storms[i].row = randrow;
+        storms[i].col = randcols;
+        storms[i].strength = rand() % 10 + 1;
 
-                // naboens position = stormens position + forskydning
-                int neighbourRow = randrow + rowOffset;
-                int neighbourCol = randcols + colsOffset;
+        // vælg en tilfældig retning, men ikke 0,0 (så står den stille)
+        do {
+            storms[i].moveRow = rand() % 3 - 1;
+            storms[i].moveCol = rand() % 3 - 1;
+        } while (storms[i].moveRow == 0 && storms[i].moveCol == 0);
+    }
+}
+
+//tegner stormene ind i griddet
+void drawStorms(Storm storms[], Cell **grid, int rows, int cols) {
+    // nulstil alle celler først
+    for (int row = 0; row < rows; row++) {
+        for (int col = 0; col < cols; col++) {
+            grid[row][col].storm = 0;
+        }
+    }
+
+    // tegn hver storm
+    for (int i = 0; i < NUM_STORMS; i++) {
+        for (int rowOffset = -3; rowOffset <= 3; rowOffset++) {
+            for (int colsOffset = -3; colsOffset <= 3; colsOffset++) {
+                // naboens position = stormens centrum + forskydning
+                int neighbourRow = storms[i].row + rowOffset;
+                int neighbourCol = storms[i].col + colsOffset;
 
                 // springer felter uden for kortet over
                 if (neighbourRow < 0 || neighbourRow >= rows ||
                     neighbourCol < 0 || neighbourCol >= cols) continue;
 
-                // Gør naboerne mindre
-                grid[neighbourRow][neighbourCol].storm += ceil(strength / 2);
-
+                // svagere jo længere væk fra centrum
+                int distfromcenter = (abs(rowOffset) > abs(colsOffset)) ? abs(rowOffset) : abs(colsOffset);
+                grid[neighbourRow][neighbourCol].storm += storms[i].strength * pow(0.75, distfromcenter);
             }
         }
+    }
+}
 
+//flytter hver storm ét skridt i sin retning
+void moveStorms(Storm storms[], Cell **grid, int rows, int cols) {
+    for (int i = 0; i < NUM_STORMS; i++) {
+        // hvor stormen vil hen
+        int newRow = storms[i].row + storms[i].moveRow;
+        int newCol = storms[i].col + storms[i].moveCol;
+
+        // uden for kortet eller på land?
+        if (newRow < 0 || newRow >= rows ||
+            newCol < 0 || newCol >= cols ||
+            grid[newRow][newCol].terrain != 0) {
+            // blokeret: vælg en ny tilfældig retning (ikke 0,0) og bliv stående dette skridt
+            do {
+                storms[i].moveRow = rand() % 3 - 1;
+                storms[i].moveCol = rand() % 3 - 1;
+            } while (storms[i].moveRow == 0 && storms[i].moveCol == 0);
+            } else {
+                // vejen er fri: flyt stormen
+                storms[i].row = newRow;
+                storms[i].col = newCol;
+            }
     }
 }
 

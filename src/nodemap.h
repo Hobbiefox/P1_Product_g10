@@ -54,8 +54,7 @@ void moveStorms(Storm storms[], Cell **grid, int rows, int cols);
 //Mulighvis en fordel at tilføje flere hjælpefunktioner så den ikke bliver alt for stor
 double evaluateRouteCost(double time,double cost, double environmnet);
 
-//vores pathfinding alogirthme
-void Dijkstra(Cell *grid,int startRow, int startCol, int endRow, int endCol);
+
 
 //finder gyldige nabo posistioner som hjælpe funktion til dijkstra
 int** getNeighbours(Cell **grid, int row, int col, int rows, int cols, int *count);

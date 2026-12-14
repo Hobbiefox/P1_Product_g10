@@ -1,12 +1,81 @@
 #include "nodemap.h"
 #include "Dijkstra_pathfinding.h"
 
-void Dijkstra(Cell *grid,int startrow, int startcol, int endrow, int endcol) {
+void Dijkstra(Cell **grid, int rows, int cols, int startrow, int startcol, int endrow, int endcol) {
+    //gemmer den billigste samlede omkosting fra start til celle
+    double distance[rows][cols];
+    //gemmer om cellen er blevet undersøgt
+    int explored[rows][cols];
+    //gemmer koordinaterne fra den tidligere celle
+    int previousRow[rows][cols];
+    int previousCol[rows][cols];
 
+
+    for (int row = 0; row < rows; row++)
+    {
+        for (int col = 0; col < cols; col++)
+        {
+            //kunne nok godt have lagt dette ind under cell structen
+            distance[row][col] = -1;
+            explored[row][col] = 0;
+            previousRow[row][col] = -1;
+            previousCol[row][col] = -1;
+        }
+    }
+
+    // første cellle har en cost  på 0
+    distance[startrow][startcol] = 0;
+
+    for (int step = 0; step < rows * cols; step++)
+    {
+        int closestRow = -1;
+        int closestCol = -1;
+        double shortest = -1;
+
+        // Finder den ikke undersøgte celle med lavest distance
+        for (int row = 0; row < rows; row++)
+        {
+            for (int col = 0; col < cols; col++)
+            {
+                if (explored[row][col] == 0 &&
+                    smaller_than_m1inf(distance[row][col], shortest))
+                {
+                    shortest = distance[row][col];
+                    closestRow = row;
+                    closestCol = col;
+                }
+            }
+        }
+
+
+
+        // Marker cellen som undersøgt
+        explored[closestRow][closestCol] = 1;
+
+        // Stop hvis vi har nået destinationen
+        if (closestRow == endrow && closestCol == endcol) {
+            break;
+        }
+        //bruger getNeighbors funktion til at finde naboer
+        int count = 0;
+        int **neighbours = getNeighbours(grid,closestRow,closestCol,rows,cols,&count);
+
+
+    }
 }
 
-
-
+int smaller_than_m1inf (double a, double b) //equivalent to the "smaller than" operator, except that -1 is treated as infinity.
+{
+    if (a == -1)
+    {
+        return 0;
+    }
+    if (b == -1)
+    {
+        return 1;
+    }
+    return a < b;
+}
 
 int** getNeighbours(Cell **grid, int row, int col, int rows, int cols, int *count) {
     // Starter med at tælle antallet af gyldige naboer

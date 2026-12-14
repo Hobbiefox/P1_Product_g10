@@ -84,7 +84,9 @@ void genStorms(Cell **grid, int rows, int cols) {
                 if (neighbourRow < 0 || neighbourRow >= rows ||
                     neighbourCol < 0 || neighbourCol >= cols) continue;
 
-                grid[neighbourRow][neighbourCol].storm += strength / 2;
+                // Gør naboerne mindre
+                grid[neighbourRow][neighbourCol].storm += ceil(strength / 2);
+
             }
         }
 

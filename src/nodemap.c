@@ -155,7 +155,7 @@ void updateGrid(Cell **grid, int rows, int cols, double velocityInKmPerHour, dou
     }
 }
 
-void drawPath(Cell **grid,int** routeCords, int cols, int rows) {
+void drawPath(Cell **grid,int** routeCords, int cols, int rows, int routeLength) {
     //køre hele griddet igennem
     for (int row = 0; row < rows; row++)
     {
@@ -163,20 +163,32 @@ void drawPath(Cell **grid,int** routeCords, int cols, int rows) {
         {
             //printer # hvis det er jord
            if (grid[row][col].terrain == 1) {
-               printf("%c",'#');
+               printf("\033[0m#");
+           }
+           else {
+               int isRoute = 0;
+
+               // Tjekker om cellens koordinater findes i ruten
+               for (int i = 0; i < routeLength; i++)
+               {
+                   if (routeCords[i][0] == row &&
+                       routeCords[i][1] == col)
+                   {
+                       isRoute = 1;
+                       break;
+                   }
+               }
+               if (isRoute==1) {
+                   printf("\033[31m.");
+               }
+               else {
+                   printf("\033[0m.");
+               }
            }
 
-          //checker om en given celle er i den endelige rute og printer den med farven rød
-          else if (routeCords[][]) {
-              printf("\033[31m%c",' .');
           }
-             //ellers printes der uden farvelægning
-          else {
-              printf("%c",' .');
 
-          }
-        }
-        printf("\n");
+        printf("\033[0m\n");
 
     }
 

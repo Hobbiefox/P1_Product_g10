@@ -74,5 +74,7 @@ double CalculateCo2EquivalentEmissions(double TravelTimeSeconds, double Distance
 
     //Formlen til Co2 udledning, er
 
+    
+
     return 0;
 }

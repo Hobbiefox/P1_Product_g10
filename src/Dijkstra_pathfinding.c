@@ -11,7 +11,6 @@ void Dijkstra(Cell *grid,int startrow, int startcol, int endrow, int endcol) {
 int** getNeighbours(Cell **grid, int row, int col, int rows, int cols, int *count) {
     // Starter med at tælle antallet af gyldige naboer
     *count = 0;
-
     if(row - 1 >= 0 && grid[row-1][col].terrain == 0) (*count)++;
     if(row + 1 < rows && grid[row+1][col].terrain == 0) (*count)++;
     if(col - 1 >= 0 && grid[row][col-1].terrain == 0) (*count)++;
@@ -98,8 +97,6 @@ int** getNeighbours(Cell **grid, int row, int col, int rows, int cols, int *coun
 
     return neighbours;
 }
-
-
 
  Direction calculateDirection(int currentRow, int currentCol, int nextRow, int nextCol) {
     //laver et if statement til hver retning og retunere den hvis sand.

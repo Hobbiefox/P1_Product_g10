@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <math.h>
 #include "nodemap.h"
-#include "expected_cost.h"
+#include "cost.h"
 
 void expected_cost_test() {
 
@@ -11,12 +11,12 @@ void expected_cost_test() {
     double testcellDistanceKm = 10;
     Direction dir = Northwest;
 
-    double cost = expected_cost(testVelocityKmPerHour,testcellDistanceKm, dir);
+    double cellCost = cost(testVelocityKmPerHour,testcellDistanceKm, dir);
 
-    printf("\ncost er %lf",cost);
+    printf("\ncost er %lf",cellCost);
 }
 
-double expected_cost(double velocityInKmPerHour, double cellDistanceInKm, Direction direction) {
+double cost(double velocityInKmPerHour, double cellDistanceInKm, Direction direction) {
 
     double distanceKm = CalculateDistanceInKm(cellDistanceInKm, direction);
     double travelTime = CalculateTravelTime(velocityInKmPerHour, distanceKm);

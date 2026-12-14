@@ -64,7 +64,7 @@ int** getNeighbours(Cell **grid, int row, int col, int rows, int cols, int *coun
 void reconstructPath(Cell *grid, int endRow, int endCol);
 
 //tegner den fundne rute i konsollen
-void drawPath(Cell *grid);
+void drawPath(Cell **grid, int **routeCords, int cols, int rows);
 
 void updateGrid(Cell **grid, int rows, int cols, double velocityInKmPerHour, double cellDistanceInKm, Direction direction);
 

@@ -14,8 +14,8 @@ double cost(double velocityInKmPerHour, double cellDistanceInKm, Direction direc
     // Beregner brændstofforbruget i (enhed??)
     double fuelConsumption = calculateFuelConsumption(travelTime, velocityInKmPerHour);
 
-    // Stormen øger brændstofforbruget
-    fuelConsumption = fuelConsumption * (1 + storm * 0.05);
+    // Stormen øger brændstofforbruget skal finde en faktor
+    fuelConsumption = fuelConsumption * (1 + storm * 0.5);
 
     // Beregner CO2-udledningen i (enhed=??)
     double co2EquivalentEmissions = CalculateCo2EquivalentEmissions(fuelConsumption);

@@ -1,8 +1,6 @@
-//
-// Created by pastry on 2026-11-16.
-//
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include "nodemap.h"
 #include "cost.h"
 #include "Dijkstra_pathfinding.h"
@@ -11,16 +9,15 @@ int main()
 {
     // Indlæser griddet
     FILE *textfile = fopen("Indian Ocean grid2.txt", "r");
-
     if (textfile == NULL)
     {
         printf("kan ikke åbne filen\n");
+
     }
 
     int cellSize, rows, cols;
     Cell **grid = readFile(textfile, &cellSize, &rows, &cols);
     fclose(textfile);
-
 
     // Tænker at lave det som input fra tekstfilen
     double timeWeight = 0.2;
@@ -29,45 +26,95 @@ int main()
     double velocityInKmPerHour = 16;
     double cellDistanceInKm = cellSize;
 
+    srand(time(NULL));
 
     Storm storms[NUM_STORMS];
-    createStorms(storms, grid, rows, cols);
 
-    drawStorms(storms, grid, rows, cols);
-
-    int routeLength = 0;
-
-    int **routeCords = Dijkstra(
-        grid, rows, cols,
-        22, 78, 93, 298,
-        &routeLength,
-        velocityInKmPerHour,
-        cellDistanceInKm,
-        timeWeight,
-        moneyWeight,
-        co2Weight
-    );
-    printf("Rows: %d\n", rows);
-    printf("Cols: %d\n", cols);
-    printf("Cell size: %d\n", cellSize);
-    printf("%d",grid[22][78].terrain);
-    printf("%d", grid[93][298].terrain);
-
-
-    if (routeCords != NULL)
+    for (int test = 0; test < 10; test++)
     {
-        drawPath(grid, routeCords, cols, rows, routeLength);
-    }
-    else
-    {
-        printf("Ingen rute fundet.\n");
-    }
+        printf("\nTest nummer %d\n", test + 1);
 
-    for (int i = 0; i < routeLength; i++)
-    {
-        free(routeCords[i]);
+        createStorms(storms, grid, rows, cols);
+        drawStorms(storms, grid, rows, cols);
+
+        int routeLength = 0;
+
+        int **routeCords = Dijkstra(
+            grid, rows, cols,
+            20, 50, 80, 120,
+            &routeLength,
+            velocityInKmPerHour,
+            cellDistanceInKm,
+            timeWeight,
+            moneyWeight,
+            co2Weight
+        );
+
+        if (routeCords != NULL)
+        {
+            double totalDistance = 0;
+            double totalTime = 0;
+            double totalFuel = 0;
+            double totalCO2 = 0;
+            double totalMoney = 0;
+
+            for (int i = 1; i < routeLength; i++)
+            {
+                int currentRow = routeCords[i-1][0];
+                int currentCol = routeCords[i-1][1];
+
+                int nextRow = routeCords[i][0];
+                int nextCol = routeCords[i][1];
+
+                Direction direction = calculateDirection(
+                    currentRow, currentCol, nextRow, nextCol
+                );
+
+                double distance = CalculateDistanceInKm(
+                    cellDistanceInKm, direction
+                );
+
+                double travelTime = CalculateTravelTime(
+                    velocityInKmPerHour, distance
+                );
+
+                double fuelConsumption = calculateFuelConsumption(
+                    travelTime, velocityInKmPerHour
+                );
+
+                fuelConsumption *= (1 + grid[nextRow][nextCol].storm * 0.5);
+
+                double co2 = CalculateCo2EquivalentEmissions(fuelConsumption);
+
+                double money = fuelConsumption * 4000;
+
+                totalDistance += distance;
+                totalTime += travelTime;
+                totalFuel += fuelConsumption;
+                totalCO2 += co2;
+                totalMoney += money;
+            }
+
+            printf("Route length: %d cells\n", routeLength);
+            printf("Total distance: %.2f km\n", totalDistance);
+            printf("Total travel time: %.2f hours\n", totalTime / 3600.0);
+            printf("Total fuel consumption: %.2f enhed\n", totalFuel);
+            printf("Total CO2 emissions: %.2f enhed\n", totalCO2);
+            printf("Total cost: %.2f enhed\n", totalMoney);
+
+            //drawPath(grid, routeCords, cols, rows, routeLength);
+        }
+        else
+        {
+            printf("Ingen rute fundet.\n");
+        }
+
+        for (int i = 0; i < routeLength; i++)
+        {
+            free(routeCords[i]);
+        }
+        free(routeCords);
     }
-    free(routeCords);
 
     for (int i = 0; i < rows; i++)
     {
@@ -75,9 +122,5 @@ int main()
     }
     free(grid);
 
-
     return 0;
 }
-
-
-

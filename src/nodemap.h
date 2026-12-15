@@ -21,7 +21,7 @@ typedef struct {
     Direction shipDirection; //retning skib have ved ankomst af celle
 } Cell;
 
-#define NUM_STORMS 10
+#define NUM_STORMS 20
 typedef struct {
     int row; // Stormens centrum
     int col;

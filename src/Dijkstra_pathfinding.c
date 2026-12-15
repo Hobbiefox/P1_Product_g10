@@ -61,7 +61,7 @@ int** Dijkstra(Cell **grid, int rows, int cols,
             break;
         }
 
-        // Marker cellen som undersøgt
+        // Markere cellen som undersøgt
         explored[closestRow][closestCol] = 1;
 
         // Stop hvis vi har nået destinationen
@@ -72,7 +72,7 @@ int** Dijkstra(Cell **grid, int rows, int cols,
         int count = 0;
         int **neighbours = getNeighbours(grid,closestRow,closestCol,rows,cols,&count);
 
-        //går navoer igennem
+        //går naboer igennem
         for (int i = 0; i < count; i++)
         {
             int nextRow = neighbours[i][0];

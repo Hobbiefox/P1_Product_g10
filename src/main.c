@@ -48,8 +48,9 @@ int main()
                 } else {
                     int level = (int)grid[i][j].storm;
                     if (level > 9) level = 9;
-                    printf("%d", level); // stormstyrke
+                    printf("BLUE%d", level); // stormstyrke
                 }
+
 
                 
         

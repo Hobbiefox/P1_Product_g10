@@ -5,7 +5,6 @@
 #ifndef P1G10SOLUTION_EXPECTED_COST_H
 #define P1G10SOLUTION_EXPECTED_COST_H
 
-void expected_cost_test();
 
 double cost(double velocityInKmPerHour, double cellDistanceInKm, Direction direction, double storm, double timeWeight, double moneyWeight, double co2Weight);
 

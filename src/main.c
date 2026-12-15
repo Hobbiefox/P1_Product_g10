@@ -7,7 +7,7 @@
 
 int main() {
     // Indlæser griddet
-    FILE *textfile = fopen("World Grid.txt", "r");
+    FILE *textfile = fopen("Indian Ocean grid2.txt", "r");
     if (textfile == NULL)
     {
         printf("kan ikke åbne filen\n");

@@ -121,32 +121,6 @@ void drawStorms(Storm storms[], Cell **grid, int rows, int cols) {
     }
 }
 
-//flytter hver storm ét skridt i sin retning
-void moveStorms(Storm storms[], Cell **grid, int rows, int cols) {
-    for (int i = 0; i < NUM_STORMS; i++) {
-        // hvor stormen vil hen
-        int newRow = storms[i].row + storms[i].moveRow;
-        int newCol = storms[i].col + storms[i].moveCol;
-
-        // uden for kortet eller på land
-        if (newRow < 0 || newRow >= rows ||
-            newCol < 0 || newCol >= cols ||
-            grid[newRow][newCol].terrain != 0) {
-            // vælg en ny tilfældig retning
-            do {
-                storms[i].moveRow = rand() % 3 - 1;
-                storms[i].moveCol = rand() % 3 - 1;
-            } while (storms[i].moveRow == 0 && storms[i].moveCol == 0);
-            } else {
-                // flyt stormen
-                storms[i].row = newRow;
-                storms[i].col = newCol;
-            }
-    }
-}
-
-
-
 void drawPath(Cell **grid, int **routeCords, int cols, int rows, int routeLength)
 {
     for (int row = 0; row < rows; row++)

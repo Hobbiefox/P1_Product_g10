@@ -38,37 +38,13 @@ typedef struct {
     int moveCol;
 }Storm;
 
-
-//Læser fra fil og danner grid ud fra denne fil plus eventuelle variable informationer som størrelsen på cellerne
 Cell** readFile(FILE *textfile, double* cellSize, int *rows, int *cols, double *timeWeight, double *moneyWeight,
     double *co2Weight, double* velocity);
 
-//udregner retningen af skibet baseret på nuværende posistion og næste position, givern ok mening at lave en enum type med retninger som retur
-Direction calculateDirection(int currentRow, int currentCol, int nextRow, int nextCol);
-
-//beregner ekstra omkostning ved at ændre retning
-double turnPenalty(int oldDirection, int newDirection);
-
-//beregner den omkostning vejeret har f.eks. storm,vindretning,vindstyrke,vandstrømme
-double weatherCost(Cell *cell);
 
 void createStorms(Storm storms[], Cell **grid, int rows, int cols);
 
 void drawStorms(Storm storms[], Cell **grid, int rows, int cols);
-
-void moveStorms(Storm storms[], Cell **grid, int rows, int cols);
-
-//Samlet evaluering af omkostning som kan bruges af Dijkstra indrager de andre cost funktioner
-//Mulighvis en fordel at tilføje flere hjælpefunktioner så den ikke bliver alt for stor
-double evaluateRouteCost(double time,double cost, double environmnet);
-
-
-
-//finder gyldige nabo posistioner som hjælpe funktion til dijkstra
-int** getNeighbours(Cell **grid, int row, int col, int rows, int cols, int *count);
-
-//genskaber den rute dijkstra har dannet som kan bruges til drawPath functionen
-void reconstructPath(Cell *grid, int endRow, int endCol);
 
 //tegner den fundne rute i konsollen
 void drawPath(Cell **grid, int **routeCords, int cols, int rows, int routeLength);

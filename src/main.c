@@ -7,7 +7,7 @@
 
 int main() {
     // Indlæser griddet
-    FILE *textfile = fopen("Indian Ocean grid2.txt", "r");
+    FILE *textfile = fopen("World grid.txt", "r");
     if (textfile == NULL)
     {
         printf("kan ikke åbne filen\n");
@@ -44,7 +44,7 @@ int main() {
 
             int **routeCords = Dijkstra(
                 grid, rows, cols,
-                20, 50, 80, 120,
+                3, 54, 80, 120,
                 &routeLength,
                 velocityInKmPerHour,
                 cellDistanceInKm,

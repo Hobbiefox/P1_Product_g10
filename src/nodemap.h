@@ -6,11 +6,11 @@
 #define HANDIN4_NODEMAP_H
 
 // Colors
-#define RED   "\033[31m"
-#define GREEN "\033[32m"
-#define BLUE "\033[34m"
-#define RESET "\033[0m"
-#define YELLOW "\033[93m"
+#define LAND_BG   "\033[42;32m"    // grøn baggrund, grøn tekst
+#define WATER_BG  "\033[44;34m"    // blå baggrund, blå tekst
+#define STORM_BG  "\033[103;30m"   // gul baggrund, sort tal
+#define ROUTE_BG  "\033[41;37m"    // rød baggrund
+#define RESET "\033[0m" //Nulstiller
 
 #include <stdio.h>
 #include <stdlib.h>

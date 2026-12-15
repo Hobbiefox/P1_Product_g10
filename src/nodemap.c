@@ -147,7 +147,7 @@ void drawPath(Cell **grid, int **routeCords, int cols, int rows, int routeLength
         {
             if (grid[row][col].terrain == 1)
             {
-                printf(GREEN"#");
+                printf(LAND_BG"#");
             }
             else
             {
@@ -172,22 +172,22 @@ void drawPath(Cell **grid, int **routeCords, int cols, int rows, int routeLength
 
                     if (isRoute == 1)
                     {
-                        printf(RED"%d", level);
+                        printf(ROUTE_BG"%d", level);
                     }
                     else
                     {
-                        printf(YELLOW"%d", level);
+                        printf(STORM_BG"%d", level);
                     }
                 }
                 else
                 {
                     if (isRoute == 1)
                     {
-                        printf(RED".");
+                        printf(ROUTE_BG".");
                     }
                     else
                     {
-                        printf(BLUE".");
+                        printf(WATER_BG".");
                     }
                 }
             }

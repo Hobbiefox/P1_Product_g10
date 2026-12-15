@@ -102,9 +102,9 @@ int main() {
                 printf("Total travel time: %.2f hours\n", totalTime / 3600.0);
                 printf("Total fuel consumption: %.2f ton\n", totalFuel);
                 printf("Total CO2 emissions: %.2f ton\n", totalCO2);
-                printf("Total cost: %.2f ton\n", totalMoney);
+                printf("Total cost: %.2f DKK\n", totalMoney);
 
-                drawPath(grid, routeCords, cols, rows, routeLength);
+                //drawPath(grid, routeCords, cols, rows, routeLength);
             }
             else
             {

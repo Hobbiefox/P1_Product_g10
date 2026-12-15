@@ -3,6 +3,7 @@
 #include "nodemap.h"
 #include "cost.h"
 
+#define SQRT2 1.4142136
 
 double cost(double velocityInKmPerHour, double cellDistanceInKm, Direction direction, double storm, double timeWeight, double moneyWeight, double co2Weight) {
     // Beregner distancen
@@ -57,7 +58,7 @@ double CalculateDistanceInKm(double cellDistanceInKm, Direction direction) {
 
     } else if (diagonaldirection == 1) {
 
-        return sqrt(pow(cellDistanceInKm,2)+pow(cellDistanceInKm,2));
+        return SQRT2 * cellDistanceInKm;
     } else {
         printf("error in CalculateDistanceInKm");
 

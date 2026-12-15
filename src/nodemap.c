@@ -139,22 +139,18 @@ void moveStorms(Storm storms[], Cell **grid, int rows, int cols) {
 
 
 
-void drawPath(Cell **grid,int** routeCords, int cols, int rows, int routeLength) {
-    //køre hele griddet igennem
+void drawPath(Cell **grid, int **routeCords, int cols, int rows, int routeLength)
+{
     for (int row = 0; row < rows; row++)
     {
         for (int col = 0; col < cols; col++)
         {
-            //printer # hvis det er jord
-           if (grid[row][col].terrain == 1) {
-               printf(GREEN"#"); // land
-           }
-            else if (grid[row][col].storm < 1) {
-                printf(BLUE"."); // vand
+            if (grid[row][col].terrain == 1)
+            {
+                printf(GREEN"#");
             }
-            else if (grid[row][col].storm != 0) {
-                int level = (int)grid[row][col].storm;
-                if (level > 9) level = 9;
+            else
+            {
                 int isRoute = 0;
 
                 for (int i = 0; i < routeLength; i++)
@@ -166,24 +162,38 @@ void drawPath(Cell **grid,int** routeCords, int cols, int rows, int routeLength)
                         break;
                     }
                 }
-                if (isRoute==1) {
-                    printf(RED"%d", level); // stormstyrke
+
+                if (grid[row][col].storm >= 1)
+                {
+                    int level = (int)grid[row][col].storm;
+
+                    if (level > 9)
+                        level = 9;
+
+                    if (isRoute == 1)
+                    {
+                        printf(RED"%d", level);
+                    }
+                    else
+                    {
+                        printf(YELLOW"%d", level);
+                    }
                 }
-                else {
-                    printf(YELLOW"%d", level); // stormstyrke
+                else
+                {
+                    if (isRoute == 1)
+                    {
+                        printf(RED".");
+                    }
+                    else
+                    {
+                        printf(BLUE".");
+                    }
                 }
             }
-
-
-
-
-
-
-          }
+        }
 
         printf(RESET"\n");
-
     }
 }
-
 

@@ -100,9 +100,9 @@ int main() {
                 printf(RESET"Route length: %d cells\n", routeLength);
                 printf("Total distance: %.2f km\n", totalDistance);
                 printf("Total travel time: %.2f hours\n", totalTime / 3600.0);
-                printf("Total fuel consumption: %.2f enhed\n", totalFuel);
-                printf("Total CO2 emissions: %.2f enhed\n", totalCO2);
-                printf("Total cost: %.2f enhed\n", totalMoney);
+                printf("Total fuel consumption: %.2f ton\n", totalFuel);
+                printf("Total CO2 emissions: %.2f ton\n", totalCO2);
+                printf("Total cost: %.2f ton\n", totalMoney);
 
                 drawPath(grid, routeCords, cols, rows, routeLength);
             }

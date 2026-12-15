@@ -14,16 +14,17 @@ int main() {
 
     }
 
-    int cellSize, rows, cols;
-    Cell **grid = readFile(textfile, &cellSize, &rows, &cols);
+    int rows;
+    int cols;
+    double timeWeight;
+    double moneyWeight;
+    double co2Weight;
+    double velocityInKmPerHour;
+    double cellDistanceInKm;
+    Cell **grid = readFile(textfile, &cellDistanceInKm, &rows, &cols, &timeWeight, &moneyWeight, &co2Weight, &velocityInKmPerHour);
     fclose(textfile);
 
-    // Tænker at lave det som input fra tekstfilen
-    double timeWeight = 0.2;
-    double moneyWeight = 0.3;
-    double co2Weight = 0.5;
-    double velocityInKmPerHour = 16;
-    double cellDistanceInKm = cellSize;
+
 
     srand(time(NULL));
 
@@ -104,7 +105,7 @@ int main() {
                 printf("Total CO2 emissions: %.2f ton\n", totalCO2);
                 printf("Total cost: %.2f DKK\n", totalMoney);
 
-                //drawPath(grid, routeCords, cols, rows, routeLength);
+                drawPath(grid, routeCords, cols, rows, routeLength);
             }
             else
             {

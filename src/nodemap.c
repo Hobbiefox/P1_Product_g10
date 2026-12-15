@@ -8,15 +8,19 @@
 
 
 
-Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
+Cell** readFile(FILE *textfile, double* cellSize, int *rows, int *cols, double *timeWeight, double *moneyWeight,
+    double *co2Weight, double *velocity) {
 
-    fscanf(textfile, "%d", cellSize); //læser cell size fra første heltal i tekstfilen
-
+    fscanf(textfile, "%lf", cellSize); //læser cell size fra første heltal i tekstfilen
+    fscanf(textfile, "%lf", timeWeight) ;
+    fscanf(textfile, "%lf", moneyWeight) ;
+    fscanf(textfile, "%lf", co2Weight) ;
+    fscanf(textfile, "%lf", velocity) ;
     *rows=0; //til at tælle rækker
     int maxCols=0; //heltal over række med flest kolonner så det er muligt også at lave grids der ikke er kvadratiske
     char line[1000]; //til at finde antal linjer i tekstfilen
 
-    fgets(line, 1000, textfile); //fjerner resten af førsste linje med cell size altså bare \0
+    fgets(line, 1000, textfile); //fjerner resten af linjen med cell size altså bare \0
     while (fgets(line, 1000, textfile)!=NULL) {
         *rows+=1; //tilføjer 1 til række tælleren for hver linje der eksistere i filen efter cellsize
 
@@ -43,7 +47,11 @@ Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
     //function til at gå tilbage til starten af filen
     rewind(textfile);
     //springer cellSize over
-    fscanf(textfile, "%d", cellSize);
+    fscanf(textfile, "%lf", cellSize);
+    fscanf(textfile, "%lf", timeWeight) ;
+    fscanf(textfile, "%lf", moneyWeight) ;
+    fscanf(textfile, "%lf", co2Weight) ;
+    fscanf(textfile, "%lf", velocity) ;
 
     //forløkke som går igennem hvor række og hver kolonne i hver række
     for (int i=0; i<*rows; i++) {

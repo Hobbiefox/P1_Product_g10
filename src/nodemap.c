@@ -136,24 +136,6 @@ void moveStorms(Storm storms[], Cell **grid, int rows, int cols) {
 }
 
 
-void updateGrid(Cell **grid, int rows, int cols, double velocityInKmPerHour, double cellDistanceInKm, Direction direction){
-    //køre igennem hele griddet
-    for (int row = 0; row < rows; row++)
-    {
-        for (int col = 0; col < cols; col++)
-        {
-            //kigger kun på vand
-            if (grid[row][col].terrain == 0)
-            { //bruger expected_cost functionen til at ændre værdien i cellen
-                grid[row][col].cost = cost(
-                    velocityInKmPerHour,
-                    cellDistanceInKm,
-                    direction
-                );
-            }
-        }
-    }
-}
 
 void drawPath(Cell **grid,int** routeCords, int cols, int rows, int routeLength) {
     //køre hele griddet igennem
@@ -192,11 +174,4 @@ void drawPath(Cell **grid,int** routeCords, int cols, int rows, int routeLength)
 
     }
 
-    printf("\033[31mThis is RED text\n");
-    printf("\033[32mThis is GREEN text\n");
-    printf("\033[33mThis is YELLOW text\n");
-    printf("\033[34mThis is BLUE text\n");
-    printf("\033[35mThis is PURPLE text\n");
-    printf("\033[36mThis is CYAN text\n");
-    printf("\033[0mThis is the default colour\n");
 }

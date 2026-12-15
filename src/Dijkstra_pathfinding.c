@@ -1,7 +1,16 @@
 #include "nodemap.h"
 #include "Dijkstra_pathfinding.h"
+#include "cost.h"
 
-int** Dijkstra(Cell **grid, int rows, int cols, int startrow, int startcol, int endrow, int endcol, int *routeLength) {
+int** Dijkstra(Cell **grid, int rows, int cols,
+               int startrow, int startcol,
+               int endrow, int endcol,
+               int *routeLength,
+               double velocityInKmPerHour,
+               double cellDistanceInKm,
+               double timeWeight,
+               double moneyWeight,
+               double co2Weight) {
     //gemmer den billigste samlede omkosting fra start til celle
     double totalCost[rows][cols];
     //gemmer om cellen er blevet undersøgt
@@ -74,9 +83,12 @@ int** Dijkstra(Cell **grid, int rows, int cols, int startrow, int startcol, int 
                 continue;
             }
 
-            // finder omkostningen ved at gå til naboen
-            double newCost = totalCost[closestRow][closestCol]
-                             + grid[nextRow][nextCol].cost;
+            // Finder retningen til naboen
+            Direction direction = calculateDirection(closestRow, closestCol, nextRow, nextCol);
+            double movementCost = cost(velocityInKmPerHour,cellDistanceInKm,direction,grid[nextRow][nextCol].storm,timeWeight,moneyWeight,co2Weight);
+
+            // Beregner den samlede omkostning
+            double newCost = totalCost[closestRow][closestCol] + movementCost;
 
             // Opdater hvis vi har fundet en billigere rute
             if (smaller_than_m1inf(newCost, totalCost[nextRow][nextCol]))

@@ -147,33 +147,43 @@ void drawPath(Cell **grid,int** routeCords, int cols, int rows, int routeLength)
         {
             //printer # hvis det er jord
            if (grid[row][col].terrain == 1) {
-               printf(RESET"#");
+               printf(GREEN"#"); // land
            }
-           else {
-               int isRoute = 0;
+            else if (grid[row][col].storm < 1) {
+                printf(BLUE"."); // vand
+            }
+            else if (grid[row][col].storm != 0) {
+                int level = (int)grid[row][col].storm;
+                if (level > 9) level = 9;
+                int isRoute = 0;
 
-               // Tjekker om cellens koordinater findes i ruten
-               for (int i = 0; i < routeLength; i++)
-               {
-                   if (routeCords[i][0] == row &&
-                       routeCords[i][1] == col)
-                   {
-                       isRoute = 1;
-                       break;
-                   }
-               }
-               if (isRoute==1) {
-                   printf(RED".");
-               }
-               else {
-                   printf(RESET".");
-               }
-           }
+                for (int i = 0; i < routeLength; i++)
+                {
+                    if (routeCords[i][0] == row &&
+                        routeCords[i][1] == col)
+                    {
+                        isRoute = 1;
+                        break;
+                    }
+                }
+                if (isRoute==1) {
+                    printf(RED"%d", level); // stormstyrke
+                }
+                else {
+                    printf(YELLOW"%d", level); // stormstyrke
+                }
+            }
+
+
+
+
+
 
           }
 
         printf(RESET"\n");
 
     }
-
 }
+
+

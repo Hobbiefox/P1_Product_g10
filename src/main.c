@@ -37,22 +37,6 @@ int main() {
 
         drawStorms(storms, grid, rows, cols);
 
-            for (int i = 0; i < rows; i++) {
-                for (int j = 0; j < cols; j++) {
-                    if (grid[i][j].terrain != 0) {
-                        printf(GREEN"#"); // land
-                    } else if (grid[i][j].storm < 1) {
-                        printf(BLUE"."); // vand
-                    } else {
-                        int level = (int)grid[i][j].storm;
-                        if (level > 9) level = 9;
-                        printf(YELLOW"%d", level); // stormstyrke
-                    }
-                }
-                printf(RESET"\n");
-            }
-
-
 
 
             int routeLength = 0;
@@ -120,7 +104,7 @@ int main() {
                 printf("Total CO2 emissions: %.2f enhed\n", totalCO2);
                 printf("Total cost: %.2f enhed\n", totalMoney);
 
-                //drawPath(grid, routeCords, cols, rows, routeLength);
+                drawPath(grid, routeCords, cols, rows, routeLength);
             }
             else
             {

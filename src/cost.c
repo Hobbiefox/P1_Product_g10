@@ -11,7 +11,7 @@ double cost(double velocityInKmPerHour, double cellDistanceInKm, Direction direc
     // Beregner rejsetiden i sekunder
     double travelTime = CalculateTravelTime(velocityInKmPerHour, distanceKm);
 
-    // Beregner brændstofforbruget i (enhed??)
+    // Beregner brændstofforbruget i Ton
     double fuelConsumption = calculateFuelConsumption(travelTime, velocityInKmPerHour);
 
     // Stormen øger brændstofforbruget skal finde en faktor
@@ -21,8 +21,8 @@ double cost(double velocityInKmPerHour, double cellDistanceInKm, Direction direc
     double co2EquivalentEmissions = CalculateCo2EquivalentEmissions(fuelConsumption);
 
     // Beregner økonomiske omkostninger ud fra brændstofforbruget (mangler værdi for dette)
-    double fuelPrice = 4000;
-    double moneyCost = fuelConsumption * fuelPrice;
+    double fuelPriceKronerPerTon = 2979;
+    double moneyCost = fuelConsumption * fuelPriceKronerPerTon;
 
     // objective scaling (er lidt usikker på tallene, tænker vi kan finde en aktuel rejse for et skib med daten og scalere dem så de svarer til 1 alle og bruge disse tal her)
     double scaledTime = travelTime / 3600.0;

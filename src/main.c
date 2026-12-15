@@ -49,6 +49,7 @@ int main() {
                         printf(YELLOW"%d", level); // stormstyrke
                     }
                 }
+                printf(RESET"\n");
             }
 
 

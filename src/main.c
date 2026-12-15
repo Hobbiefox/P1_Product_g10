@@ -44,7 +44,7 @@ int main() {
 
             int **routeCords = Dijkstra(
                 grid, rows, cols,
-                3, 54, 80, 120,
+                3, 54, 32, 142,
                 &routeLength,
                 velocityInKmPerHour,
                 cellDistanceInKm,

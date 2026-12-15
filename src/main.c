@@ -5,8 +5,7 @@
 #include "cost.h"
 #include "Dijkstra_pathfinding.h"
 
-int main()
-{
+int main() {
     // Indlæser griddet
     FILE *textfile = fopen("Indian Ocean grid2.txt", "r");
     if (textfile == NULL)
@@ -32,113 +31,114 @@ int main()
 
     for (int test = 0; test < 10; test++)
     {
-        printf("\nTest nummer %d\n", test + 1);
+        printf(RESET"\nTest nummer %d\n", test + 1);
 
         createStorms(storms, grid, rows, cols);
 
-        for (int step = 0; step < 50; step++) {
         drawStorms(storms, grid, rows, cols);
 
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                if (grid[i][j].terrain != 0) {
-                    printf("#"); // land
-                } else if (grid[i][j].storm < 1) {
-                    printf("."); // vand
-                } else {
-                    int level = (int)grid[i][j].storm;
-                    if (level > 9) level = 9;
-                    printf("BLUE%d", level); // stormstyrke
+            for (int i = 0; i < rows; i++) {
+                for (int j = 0; j < cols; j++) {
+                    if (grid[i][j].terrain != 0) {
+                        printf(GREEN"#"); // land
+                    } else if (grid[i][j].storm < 1) {
+                        printf(BLUE"."); // vand
+                    } else {
+                        int level = (int)grid[i][j].storm;
+                        if (level > 9) level = 9;
+                        printf(YELLOW"%d", level); // stormstyrke
+                    }
                 }
-
-
-                
-        
-
-        int routeLength = 0;
-
-        int **routeCords = Dijkstra(
-            grid, rows, cols,
-            20, 50, 80, 120,
-            &routeLength,
-            velocityInKmPerHour,
-            cellDistanceInKm,
-            timeWeight,
-            moneyWeight,
-            co2Weight
-        );
-
-        if (routeCords != NULL)
-        {
-            double totalDistance = 0;
-            double totalTime = 0;
-            double totalFuel = 0;
-            double totalCO2 = 0;
-            double totalMoney = 0;
-
-            for (int i = 1; i < routeLength; i++)
-            {
-                int currentRow = routeCords[i-1][0];
-                int currentCol = routeCords[i-1][1];
-
-                int nextRow = routeCords[i][0];
-                int nextCol = routeCords[i][1];
-
-                Direction direction = calculateDirection(
-                    currentRow, currentCol, nextRow, nextCol
-                );
-
-                double distance = CalculateDistanceInKm(
-                    cellDistanceInKm, direction
-                );
-
-                double travelTime = CalculateTravelTime(
-                    velocityInKmPerHour, distance
-                );
-
-                double fuelConsumption = calculateFuelConsumption(
-                    travelTime, velocityInKmPerHour
-                );
-
-                fuelConsumption *= (1 + grid[nextRow][nextCol].storm * 0.5);
-
-                double co2 = CalculateCo2EquivalentEmissions(fuelConsumption);
-
-                double money = fuelConsumption * 4000;
-
-                totalDistance += distance;
-                totalTime += travelTime;
-                totalFuel += fuelConsumption;
-                totalCO2 += co2;
-                totalMoney += money;
             }
 
-            printf("Route length: %d cells\n", routeLength);
-            printf("Total distance: %.2f km\n", totalDistance);
-            printf("Total travel time: %.2f hours\n", totalTime / 3600.0);
-            printf("Total fuel consumption: %.2f enhed\n", totalFuel);
-            printf("Total CO2 emissions: %.2f enhed\n", totalCO2);
-            printf("Total cost: %.2f enhed\n", totalMoney);
 
-            //drawPath(grid, routeCords, cols, rows, routeLength);
-        }
-        else
-        {
-            printf("Ingen rute fundet.\n");
+
+
+            int routeLength = 0;
+
+            int **routeCords = Dijkstra(
+                grid, rows, cols,
+                20, 50, 80, 120,
+                &routeLength,
+                velocityInKmPerHour,
+                cellDistanceInKm,
+                timeWeight,
+                moneyWeight,
+                co2Weight
+            );
+
+            if (routeCords != NULL)
+            {
+                double totalDistance = 0;
+                double totalTime = 0;
+                double totalFuel = 0;
+                double totalCO2 = 0;
+                double totalMoney = 0;
+
+                for (int i = 1; i < routeLength; i++)
+                {
+                    int currentRow = routeCords[i-1][0];
+                    int currentCol = routeCords[i-1][1];
+
+                    int nextRow = routeCords[i][0];
+                    int nextCol = routeCords[i][1];
+
+                    Direction direction = calculateDirection(
+                        currentRow, currentCol, nextRow, nextCol
+                    );
+
+                    double distance = CalculateDistanceInKm(
+                        cellDistanceInKm, direction
+                    );
+
+                    double travelTime = CalculateTravelTime(
+                        velocityInKmPerHour, distance
+                    );
+
+                    double fuelConsumption = calculateFuelConsumption(
+                        travelTime, velocityInKmPerHour
+                    );
+
+                    fuelConsumption *= (1 + grid[nextRow][nextCol].storm * 0.5);
+
+                    double co2 = CalculateCo2EquivalentEmissions(fuelConsumption);
+
+                    double money = fuelConsumption * 4000;
+
+                    totalDistance += distance;
+                    totalTime += travelTime;
+                    totalFuel += fuelConsumption;
+                    totalCO2 += co2;
+                    totalMoney += money;
+                }
+
+                printf(RESET"Route length: %d cells\n", routeLength);
+                printf("Total distance: %.2f km\n", totalDistance);
+                printf("Total travel time: %.2f hours\n", totalTime / 3600.0);
+                printf("Total fuel consumption: %.2f enhed\n", totalFuel);
+                printf("Total CO2 emissions: %.2f enhed\n", totalCO2);
+                printf("Total cost: %.2f enhed\n", totalMoney);
+
+                //drawPath(grid, routeCords, cols, rows, routeLength);
+            }
+            else
+            {
+                printf("Ingen rute fundet.\n");
+            }
+
+            for (int i = 0; i < routeLength; i++)
+            {
+                free(routeCords[i]);
+            }
+            free(routeCords);
         }
 
-        for (int i = 0; i < routeLength; i++)
+        for (int i = 0; i < rows; i++)
         {
-            free(routeCords[i]);
+            free(grid[i]);
         }
-        free(routeCords);
+        free(grid);
+
+        return 0;
     }
 
-    for (int i = 0; i < rows; i++)
-    {
-        free(grid[i]);
-    }
-    free(grid);
-
-    return 0;
-}

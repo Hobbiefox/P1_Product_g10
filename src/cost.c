@@ -24,10 +24,10 @@ double cost(double velocityInKmPerHour, double cellDistanceInKm, Direction direc
     double fuelPriceKronerPerTon = 2979;
     double moneyCost = fuelConsumption * fuelPriceKronerPerTon;
 
-    // objective scaling (er lidt usikker på tallene, tænker vi kan finde en aktuel rejse for et skib med daten og scalere dem så de svarer til 1 alle og bruge disse tal her)
-    double scaledTime = travelTime / 3600;
-    double scaledMoney = moneyCost / 1000.0;
-    double scaledCO2 = co2EquivalentEmissions / 1.0;
+    //sklaringers faktor baseret på virklig skibs data og test af programmet
+    double scaledTime = travelTime/(3600*60);
+    double scaledMoney = moneyCost/200000;
+    double scaledCO2 = co2EquivalentEmissions/150;
 
     // Beregner den samlede vægtede omkostning
     double totalCost =(timeWeight * scaledTime) + (moneyWeight * scaledMoney) + (co2Weight * scaledCO2);

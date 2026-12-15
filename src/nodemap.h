@@ -39,9 +39,9 @@ typedef struct {
 }Storm;
 
 
-
 //Læser fra fil og danner grid ud fra denne fil plus eventuelle variable informationer som størrelsen på cellerne
-Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols);
+Cell** readFile(FILE *textfile, double* cellSize, int *rows, int *cols, double *timeWeight, double *moneyWeight,
+    double *co2Weight, double* velocity);
 
 //udregner retningen af skibet baseret på nuværende posistion og næste position, givern ok mening at lave en enum type med retninger som retur
 Direction calculateDirection(int currentRow, int currentCol, int nextRow, int nextCol);

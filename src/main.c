@@ -35,7 +35,24 @@ int main()
         printf("\nTest nummer %d\n", test + 1);
 
         createStorms(storms, grid, rows, cols);
+
+        for (int step = 0; step < 50; step++) {
         drawStorms(storms, grid, rows, cols);
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                if (grid[i][j].terrain != 0) {
+                    printf("#"); // land
+                } else if (grid[i][j].storm < 1) {
+                    printf("."); // vand
+                } else {
+                    int level = (int)grid[i][j].storm;
+                    if (level > 9) level = 9;
+                    printf("%d", level); // stormstyrke
+                }
+
+                
+        
 
         int routeLength = 0;
 

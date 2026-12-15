@@ -147,7 +147,7 @@ void drawPath(Cell **grid,int** routeCords, int cols, int rows, int routeLength)
         {
             //printer # hvis det er jord
            if (grid[row][col].terrain == 1) {
-               printf("RESET#");
+               printf(RESET"#");
            }
            else {
                int isRoute = 0;
@@ -163,16 +163,16 @@ void drawPath(Cell **grid,int** routeCords, int cols, int rows, int routeLength)
                    }
                }
                if (isRoute==1) {
-                   printf("RED.");
+                   printf(RED".");
                }
                else {
-                   printf("RESET.");
+                   printf(RESET".");
                }
            }
 
           }
 
-        printf("RESET\n");
+        printf(RESET"\n");
 
     }
 

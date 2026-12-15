@@ -6,6 +6,8 @@
 #include "cost.h"
 
 
+
+
 Cell** readFile(FILE *textfile, int* cellSize, int *rows, int *cols) {
 
     fscanf(textfile, "%d", cellSize); //læser cell size fra første heltal i tekstfilen
@@ -118,17 +120,17 @@ void moveStorms(Storm storms[], Cell **grid, int rows, int cols) {
         int newRow = storms[i].row + storms[i].moveRow;
         int newCol = storms[i].col + storms[i].moveCol;
 
-        // uden for kortet eller på land?
+        // uden for kortet eller på land
         if (newRow < 0 || newRow >= rows ||
             newCol < 0 || newCol >= cols ||
             grid[newRow][newCol].terrain != 0) {
-            // blokeret: vælg en ny tilfældig retning (ikke 0,0) og bliv stående dette skridt
+            // vælg en ny tilfældig retning
             do {
                 storms[i].moveRow = rand() % 3 - 1;
                 storms[i].moveCol = rand() % 3 - 1;
             } while (storms[i].moveRow == 0 && storms[i].moveCol == 0);
             } else {
-                // vejen er fri: flyt stormen
+                // flyt stormen
                 storms[i].row = newRow;
                 storms[i].col = newCol;
             }
@@ -145,7 +147,7 @@ void drawPath(Cell **grid,int** routeCords, int cols, int rows, int routeLength)
         {
             //printer # hvis det er jord
            if (grid[row][col].terrain == 1) {
-               printf("\033[0m#");
+               printf("RESET#");
            }
            else {
                int isRoute = 0;
@@ -161,16 +163,16 @@ void drawPath(Cell **grid,int** routeCords, int cols, int rows, int routeLength)
                    }
                }
                if (isRoute==1) {
-                   printf("\033[31m.");
+                   printf("RED.");
                }
                else {
-                   printf("\033[0m.");
+                   printf("RESET.");
                }
            }
 
           }
 
-        printf("\033[0m\n");
+        printf("RESET\n");
 
     }
 

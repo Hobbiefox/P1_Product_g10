@@ -84,11 +84,6 @@ void createStorms(Storm storms[], Cell **grid, int rows, int cols) {
         storms[i].col = randcols;
         storms[i].strength = rand() % 10 + 1;
 
-        // vælg en tilfældig retning, men ikke 0,0 (så står den stille)
-        do {
-            storms[i].moveRow = rand() % 3 - 1;
-            storms[i].moveCol = rand() % 3 - 1;
-        } while (storms[i].moveRow == 0 && storms[i].moveCol == 0);
     }
 }
 

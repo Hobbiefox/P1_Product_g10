@@ -34,8 +34,6 @@ typedef struct {
     int row; // Stormens centrum
     int col;
     double strength;
-    int moveRow; // Hvor meget stormen flytter sig pr timestamp
-    int moveCol;
 }Storm;
 
 Cell** readFile(FILE *textfile, double* cellSize, int *rows, int *cols, double *timeWeight, double *moneyWeight,

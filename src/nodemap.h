@@ -29,13 +29,11 @@ typedef struct {
     Direction shipDirection; //retning skib have ved ankomst af celle
 } Cell;
 
-#define NUM_STORMS 20
+#define NUM_STORMS 20 // The amount of storms being generated
 typedef struct {
     int row; // Stormens centrum
     int col;
     double strength;
-    int moveRow; // Hvor meget stormen flytter sig pr timestamp
-    int moveCol;
 }Storm;
 
 Cell** readFile(FILE *textfile, double* cellSize, int *rows, int *cols, double *timeWeight, double *moneyWeight,

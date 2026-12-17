@@ -32,7 +32,7 @@ int main() {
 
     for (int test = 0; test < 10; test++)
     {
-        printf(RESET"\nTest nummer %d\n", test + 1);
+        printf(RESET"\nTest number %d\n", test + 1);
 
         createStorms(storms, grid, rows, cols);
 

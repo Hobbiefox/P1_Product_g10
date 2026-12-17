@@ -44,7 +44,7 @@ int main() {
 
             int **routeCords = Dijkstra(
                 grid, rows, cols,
-                3, 54, 32, 142,
+                74, 73, 74, 140,
                 &routeLength,
                 velocityInKmPerHour,
                 cellDistanceInKm,
@@ -97,14 +97,14 @@ int main() {
                     totalCO2 += co2;
                     totalMoney += money;
                 }
-
+                /*
                 printf(RESET"Route length: %d cells\n", routeLength);
                 printf("Total distance: %.2f km\n", totalDistance);
                 printf("Total travel time: %.2f hours\n", totalTime / 3600.0);
                 printf("Total fuel consumption: %.2f ton\n", totalFuel);
                 printf("Total CO2 emissions: %.2f ton\n", totalCO2);
                 printf("Total cost: %.2f DKK\n", totalMoney);
-
+                */
                 drawPath(grid, routeCords, cols, rows, routeLength);
             }
             else
